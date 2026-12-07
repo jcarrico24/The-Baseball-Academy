@@ -13,7 +13,7 @@ const UNSAFE_METHODS = new Set(["POST", "PATCH", "PUT", "DELETE"]);
 // They still get isSameOrigin's check, plus their own rate limits.
 const EXEMPT_PATHS = new Set(["/api/v1/auth/register", "/api/v1/auth/login"]);
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (!UNSAFE_METHODS.has(request.method) || EXEMPT_PATHS.has(pathname)) {
     return NextResponse.next();

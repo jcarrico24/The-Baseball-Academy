@@ -63,7 +63,7 @@ single action — including one that only leaves a comment — writes a
 directly from the lesson's admin page.
 
 **M6 — security and privacy hardening.** A real double-submit-cookie CSRF
-defense (`middleware.ts`) now sits in front of every mutating `/api/v1`
+defense (`proxy.ts`) now sits in front of every mutating `/api/v1`
 route a signed-in session can reach, independent of the same-origin check
 each route already did. Rate limiting on login/register is now two
 correctly-scoped buckets instead of one — see below for the bug that
@@ -476,7 +476,7 @@ pages, confirming the retired lesson offers no further action at all.
 **CSRF — a second, independent layer.** Every mutating route already ran
 `isSameOrigin` (lib/http.ts), which checks the `Origin` header — but that
 check fails open when a browser omits the header (`if (!origin) return
-true`), a real if rare gap. `middleware.ts` adds a double-submit-cookie
+true`), a real if rare gap. `proxy.ts` adds a double-submit-cookie
 check on top: `/auth/register` and `/auth/login` issue a `csrf_token`
 cookie (readable by client JS on purpose — that's the point of the
 pattern) alongside the session cookie; every other mutating `/api/v1`
@@ -485,7 +485,7 @@ request from a signed-in session must echo that value back in an
 automatically by reading `document.cookie`. A cross-site attacker's page
 can get the browser to send the session cookie, but — same-origin policy
 — can't read `csrf_token` to put it in the header. `lib/auth/csrf.ts`
-has no `node:crypto` import on purpose: it's imported by `middleware.ts`,
+has no `node:crypto` import on purpose: it's imported by `proxy.ts`,
 which runs on Next's Edge runtime by default, and that runtime can't load
 `node:crypto` at all — an early version of this that imported
 `SESSION_COOKIE_NAME` straight from `lib/auth/session.ts` (which does use
