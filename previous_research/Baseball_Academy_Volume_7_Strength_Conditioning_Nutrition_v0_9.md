@@ -85,7 +85,7 @@ These are **reference leads, not assertions that every linked source has been fu
 1. NSCA — Position statement on youth resistance training and long-term athletic development: https://www.nsca.com/about-us/position-statements/
 2. American Academy of Pediatrics / HealthyChildren — youth strength training, sports nutrition, hydration, sleep and overuse guidance: https://www.healthychildren.org/
 3. CDC — Physical Activity Guidelines for school-aged children: https://www.cdc.gov/physical-activity-basics/
-4. USDA MyPlate — family nutrition education: https://www.myplate.gov/
+4. USDA nutrition education — https://www.myplate.gov/ (verify current status before use; USDA's 2026 Dietary Guidelines update has moved primary guidance to https://www.realfood.gov/, confirmed live as of Dec 2026)
 5. CDC — sleep guidance: https://www.cdc.gov/sleep/
 6. American Academy of Pediatrics — sports drinks and energy drinks guidance (verify latest clinical statement before citing exact claims): https://publications.aap.org/
 7. FTC — COPPA Rule and children's data requirements: https://www.ftc.gov/business-guidance/privacy-security/childrens-privacy

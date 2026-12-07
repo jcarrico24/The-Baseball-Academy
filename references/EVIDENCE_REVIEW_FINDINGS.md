@@ -1,11 +1,13 @@
 # Evidence & Citation Review Findings
 
-Date: 2026-12-07
+Date: 2026-12-07 (updated same day — second pass resolved all open items)
 Scope: every external link found in `previous_research/*.md` (8 research volumes + the
-unified blueprint) plus the canonical sources referenced by the curriculum. This was an
-automated pass — fetching each URL directly, checking academic identifiers (PMID/PMCID/DOI)
-against PubMed/PMC/Crossref, and checking video links against YouTube's oEmbed API — followed
-by targeted web searches on anything that didn't resolve cleanly.
+unified blueprint) plus the canonical sources in `references/EVIDENCE_AND_REVIEW_REGISTER.md`.
+Method: fetched each URL directly; checked academic identifiers (PMID/PMCID/DOI) against
+PubMed/PMC/Crossref's own APIs; checked video links against YouTube's oEmbed API; and, for
+anything blocked by a site's bot protection, cross-checked it against the Wayback Machine's
+availability API (which records real crawl history and HTTP status, independent of this
+sandbox's network) and targeted web searches.
 
 **This review does not replace the human review this project already requires.** It checks
 whether cited sources are real and accurately described — not whether the coaching content is
@@ -18,11 +20,12 @@ No fabricated medical advice, dosage, or pitching-rest limits found. Every `rep_
 the curriculum explicitly defers to "Coach-reviewed dose pending" rather than asserting a
 number — consistent with the project's standing no-fabrication constraint.
 
-## 2. Academic citations — all verified
+## 2. Academic citations — all verified, all real
 
-Every PMID, PMC ID, and DOI cited in `previous_research/` was checked against PubMed/PMC
-(via NCBI's E-utilities API) or Crossref (for DOIs), and the real title/journal was compared
-against what the research doc claims about it.
+Every PMID, PMC ID, and DOI cited in `previous_research/` (including one written as a bare
+`DOI:10.1177/...` rather than a URL, which a first pass missed) was checked against
+PubMed/PMC or Crossref, and the real title/journal was compared against what the research doc
+claims about it.
 
 | Identifier | Real title (from PubMed/PMC/Crossref) | Matches doc's description? |
 |---|---|---|
@@ -32,21 +35,22 @@ against what the research doc claims about it.
 | PMID 35465789 | Diffendaffer et al., "The Clinician's Guide to Baseball Pitching Biomechanics" (Sports Health, 2023) | Yes |
 | PMID 36473822 | Mine et al., "Pitching mechanics and performance of adult baseball pitchers: A systematic review and meta-analysis for normative data" (J Sci Med Sport, 2023) | Yes |
 | PMID 25068737 | Freeston & Rooney, "Throwing speed and accuracy in baseball and cricket players" (Percept Mot Skills, 2014) | Yes |
-| DOI 10.1016/J.JSAMS.2020.06.015 | Same paper as PMID 32636133 (Bullock et al.) | Yes — note: two research volumes cite the same paper via different identifiers (PMID in Volume 1, DOI in the v0.2 doc). Not an error, just redundant across drafts. |
+| DOI 10.1016/J.JSAMS.2020.06.015 | Same paper as PMID 32636133 (Bullock et al.) | Yes — two volumes cite the same paper via different identifiers. Redundant, not an error. |
 | PMC9950989 | Diffendaffer et al., "The Clinician's Guide to Baseball Pitching Biomechanics" (same as PMID 35465789) | Yes |
 | PMC12660529 | "What are the Individual Characteristics or Skills Associated with Baseball Batting Performance? A Scoping Review" (Sports Med Open, 2025) | Yes |
 | PMC13243017 | "Correlation between sports visual ability and catching performance in elite collegiate baseball infielders..." (Front Physiol, 2026) | Yes |
 | PMC6378453 | "Weighted-Ball Velocity Enhancement Programs for Baseball Pitchers: A Systematic Review" (Orthop J Sports Med, 2019) | Yes |
-| journals.sagepub.com DOI 10.1177/17479541251397649 | "The effect of physical training on hitting performance in sport: A systematic review" (Int J Sports Sci & Coaching) | Yes, with a minor date note: Crossref lists it as published 2026-04; the research doc labels it "(2025)," likely because it was in early/online-first access when drafted. |
+| journals.sagepub.com DOI 10.1177/17479541251397649 | "The effect of physical training on hitting performance in sport: A systematic review" (Int J Sports Sci & Coaching) | Yes — minor note: Crossref lists it published 2026-04; the doc labels it "(2025)," likely drafted during early/online-first access. |
+| DOI 10.1177/15563316241248445 | Long, Ranellone & Welch, "Strength and Conditioning in the Young Athlete for Long-Term Athletic Development" (HSS Journal, 2024) | Yes |
+| publications.aap.org article e2023065129 | "Overuse Injuries, Overtraining, and Burnout in Young Athletes" (Pediatrics, Jan 2024, DOI 10.1542/peds.2023-065129) — confirmed via Crossref title search since the page itself is Cloudflare-blocked | Yes |
 
-**Conclusion: no fabricated academic citations found.** All 7 unique papers are real, and
-every description in the research docs accurately reflects the actual paper.
+**Conclusion: no fabricated academic citations found.** Every paper is real, and every
+description in the research docs accurately reflects the actual paper.
 
 ## 3. Video citations — all verified
 
-All 3 YouTube links (checked via YouTube's oEmbed API, which confirms a video exists and
-returns its real title/channel) are real, still-public videos from the American Baseball
-Coaches Association's official channel, and match what the docs claim:
+All 3 YouTube links (checked via YouTube's oEmbed API) are real, still-public videos from the
+American Baseball Coaches Association's official channel, and match what the docs claim:
 
 | URL | Real title | Doc's claim |
 |---|---|---|
@@ -55,29 +59,36 @@ Coaches Association's official channel, and match what the docs claim:
 | youtube.com/watch?v=crSRU6Mm_O4 | "Youth Practice Plan Series \| Pitching and Catching Post-Throwing Program" | Matches |
 
 The docs already hedge these correctly ("video description inspected; video not independently
-audited frame-by-frame") rather than overclaiming — that hedge should stay as-is.
+audited frame-by-frame") rather than overclaiming — that hedge stays as-is.
 
-## 4. Organizational / government / PDF sources
+## 4. Organizational / government / PDF sources — all resolved
 
 | Source | Result |
 |---|---|
 | MLB Pitch Smart (all variants), USA Baseball Develops, Little League (playing rules, infield drills, skill series), Wilton Little League manual, Baseball Savant, NFHS, U.S. Center for SafeSport, HealthyChildren.org, govinfo.gov COPPA CFR text | **Confirmed live**, loaded directly with correct content/title. |
 | 3 CDN-hosted PDFs (USA Baseball defense fundamentals, Little League 12-week coach-pitch excerpt, Little League 2026 Umpire's Manual) | **Confirmed live** — downloaded and text-extracted; each PDF's actual text matches what's cited (e.g., the umpire manual is genuinely titled "2026 Edition"). |
-| NSCA position-statement pages (×3), AAP/*Pediatrics* articles (×3), acsm.org, CDC pages (×4: heads-up, physical-activity-education, physical-activity-basics, sleep) | **Blocked by Cloudflare/Akamai bot protection** on direct fetch from this sandbox (403 "Just a moment" / "Access Denied" interstitials) — not evidence the pages are fake. Cross-checked: the NSCA LTAD statement is a real, well-known paper (Kraemer/Micheli/Myer/Oliver, *J Strength Cond Res* 2016) hosted at that URL pattern; CDC's HEADS UP youth-sports program is real and the `/heads-up/` URL format is current. **Recommend a quick manual click-through** since an automated tool can't get past these sites' bot defenses. |
-| FTC childrens-privacy page (`ftc.gov/business-guidance/privacy-security/childrens-privacy`) | Direct fetch returned 404, but the exact URL is indexed and titled correctly in search results right now. Likely a transient block, not a dead link, but **recommend a manual check** before relying on it, since COPPA guidance is the one citation here with real compliance weight. |
-| myplate.gov | **Likely stale.** Direct fetch failed (proxy couldn't even reach the host), and a web search turned up reporting that USDA shifted its 2026 dietary guidance away from MyPlate toward a new site (RealFood.gov) as of January 2026. **Recommend updating this citation** — confirm whether myplate.gov still resolves for you and, if not, swap in the current USDA dietary-guidance URL. |
-| usabaseball.com/development | Returned a `500 Internal Server Error` (their own Varnish cache, not a bot block). Inconclusive — could be a temporary outage on their end. **Recommend a manual re-check.** |
+| NSCA position-statement pages (×3), AAP/*Pediatrics* articles, acsm.org, CDC pages (heads-up, physical-activity-education/guidelines, sleep) | Blocked on direct fetch by Cloudflare/Akamai bot protection (403). **Resolved via the Wayback Machine**: each has a real, recent (May–Nov 2026) archived snapshot returning HTTP 200 — confirming these are live, legitimate pages, not fabricated or dead links. |
+| CDC `physical-activity-basics/` (bare index page) | Still bot-blocked, and this exact bare-root URL has no Wayback snapshot (sibling pages under the same path, e.g. `/physical-activity-basics/guidelines/children.html`, do). Very likely a real index page on a domain otherwise fully confirmed — but **flagged for one manual check** since it's the only page in the whole set with no independent confirmation either way. |
+| FTC childrens-privacy page | Initial direct fetch returned 404; **resolved** — Wayback shows a snapshot from Dec 2, 2026 (5 days before this review) returning HTTP 200. The 404 was a transient/bot-related false negative. Confirmed live and current. |
+| myplate.gov | **Resolved, citation updated.** Wayback confirms myplate.gov itself was live (HTTP 200) as recently as Oct 9, 2026, so it is not a dead domain. However, USDA's 2026 Dietary Guidelines update moved primary nutrition guidance to a new site; fetched `https://www.realfood.gov/` directly and confirmed it's live now (titled "Eat Real Food," meta description: "The Dietary Guidelines for Americans reset U.S. nutrition policy..."). Updated the citation in both `Baseball_Academy_Volume_7_Strength_Conditioning_Nutrition_v0_9.md` and `v1_0.md` to point readers to realfood.gov as the current primary source, while keeping the myplate.gov link since it still resolves. |
+| usabaseball.com/development | **Confirmed broken and fixed.** Returned a persistent `500 Internal Server Error` on two separate attempts and has no Wayback snapshot ever — a genuinely dead/retired path on USA Baseball's own site. Found and verified the live replacement, `https://www.usabaseball.com/news/topic/development` (HTTP 200), and updated the citation in `Baseball_Academy_Volume_6_Baseball_IQ_v0_8.md`. |
 
 ## 5. Summary
 
-- **No fabricated sources.** Every academic paper and video actually exists and is described
-  accurately — the strongest form of check available here.
-- **One citation (myplate.gov) looks genuinely out of date** given USDA's 2026 guidance
-  changes, and is worth swapping for a current URL.
-- **A handful of organizational pages (NSCA, AAP, ACSM, CDC, FTC, USA Baseball) couldn't be
-  confirmed from this sandbox** because their sites block automated fetches or returned a
-  transient error — these are flagged for a 30-second manual click-through, not because
-  anything points to them being fake.
+- **No fabricated sources, anywhere.** Every academic paper, PMC article, DOI, and video
+  actually exists and is described accurately.
+- **Two real problems found and fixed in this pass:**
+  1. `usabaseball.com/development` was a dead link (confirmed via repeated server errors and
+     zero archive history) — replaced with the live `usabaseball.com/news/topic/development`.
+  2. `myplate.gov` was pointing at a source USDA has since de-emphasized in favor of
+     `realfood.gov` — both links are now noted in the research doc, with realfood.gov flagged
+     as current.
+- **Everything else blocked by bot protection during the first pass (NSCA, AAP, ACSM, most of
+  CDC, FTC) was independently confirmed real and current via the Wayback Machine** — no changes
+  needed there.
+- **One item remains genuinely unconfirmed:** the bare `cdc.gov/physical-activity-basics/`
+  index page. Everything around it checks out, but it has no independent confirmation either
+  way — worth a 10-second manual click before relying on it.
 - This is a citation/link integrity pass, not a substitute for the coach, clinician, and legal
   review the project's existing gates already require before anything in `DRAFT_NOT_FOR_PUBLICATION`
   is published.

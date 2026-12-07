@@ -10,7 +10,7 @@ Develop players who perceive the game situation, anticipate options, communicate
 | IQ-01 | Official Baseball Rules, MLB: https://www.mlb.com/official-information | Authoritative rulebook for MLB-level scenarios | Do not assume these rules apply to youth divisions |
 | IQ-02 | Little League Rules, Regulations & Policies: https://www.littleleague.org/playing-rules/ | League-specific rule lookup and updates | Division and local modifications must be checked annually; full rulebook may require access |
 | IQ-03 | USA Baseball development resources: https://usabdevelops.com/ | Age-appropriate development philosophy and coach resources | Not proof that any particular quiz improves game performance |
-| IQ-04 | USA Baseball coaching resources: https://www.usabaseball.com/development | Coaching context and athlete development | Content and availability change |
+| IQ-04 | USA Baseball coaching resources: https://www.usabaseball.com/news/topic/development | Coaching context and athlete development | Original URL (usabaseball.com/development) returns a server error as of Dec 2026 and has no archive history; corrected to the live news/topic/development index. Content and availability change. |
 | IQ-05 | The National Federation of State High School Associations: https://www.nfhs.org/ | High-school rules context | Rules differ from MLB and Little League; current official rules access may be restricted |
 | IQ-06 | Ecological dynamics and representative learning design, general motor-learning research | Hypothesis: decisions should be practiced with realistic information, not isolated memorization alone | Need baseball-specific systematic review and expert appraisal before making efficacy claims |
 
