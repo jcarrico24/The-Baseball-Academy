@@ -526,5 +526,110 @@
     "review_status": "DRAFT_NOT_FOR_PUBLICATION",
     "medical_claims": "none",
     "rights_status": "original script; demonstration pending"
+  },
+  {
+    "id": "HIT-STANCE-001",
+    "version": "0.1.0",
+    "title": "Proper batting stance and setup",
+    "track": "HIT",
+    "skill_band": "Foundation",
+    "age_bands": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "estimated_minutes": 7,
+    "equipment": "Bat sized for the player; helmet; safe hitting space (tee or soft toss optional)",
+    "environment": "Backyard, cage, or any open space with a safe backstop",
+    "prerequisites": [
+      "guardian consent",
+      "safety check passed"
+    ],
+    "objective": "Set up a balanced, adjustable batting stance and ready position before swinging.",
+    "coach_audio_script": "Coach: Welcome back. Today we're working on a proper batting stance and setup, a balanced starting position you can build on no matter your size or experience. Start with your feet about shoulder-width apart, comfortably balanced over the plate. Bend your knees slightly so you feel athletic and relaxed, not stiff. Keep your chest tall with a slight hip hinge, and keep your eyes on the pitcher the whole time. Bring your hands up and back, with the bat at a comfortable angle and a relaxed grip, not squeezed tight. Let's practice: get into your stance, check each point on the list, then relax and reset, a few comfortable times with breaks. Remember, there is no single correct stance. Start balanced, comfortable, and adjustable, and always use proper protective equipment in a safe hitting space.",
+    "parent_instructions": "Parent: Watch for a stance that looks comfortable and balanced, not rigid. There is no single correct stance; every player adjusts slightly. Stop if your player reports pain or loses balance repeatedly.",
+    "coaching_cues": [
+      "Feet about shoulder-width apart",
+      "knees slightly bent, athletic and relaxed",
+      "tall chest, slight hip hinge, eyes on the pitcher",
+      "hands up and back, bat at a comfortable angle, relaxed grip"
+    ],
+    "setup": "Player stands in a safe, open space with a bat sized to their height and, if available, a helmet.",
+    "steps": [
+      "Guardian reviews safety and confirms space and equipment",
+      "Coach narrates and demonstrates each part of the stance",
+      "Player practices the stance and checks each point on the list",
+      "Guardian asks the player to repeat the ready position from memory"
+    ],
+    "measurement": "Player can get into a balanced ready position and name each of the four checklist points without help.",
+    "easier": "Hold the stance without a bat first, then add the bat once balance feels natural.",
+    "harder": "Hold the ready position while reacting to a verbal \"ready\" cue, checking balance each time.",
+    "stop_conditions": "Stop for pain, dizziness, or if the player cannot keep their balance after several comfortable tries.",
+    "rep_dose": "Coach-reviewed dose pending; practice a few comfortable repetitions with breaks, do not auto-increase.",
+    "evidence_refs": [],
+    "video_asset_id": null,
+    "video_status": "needs original licensed demonstration \u2014 see README.md's instructor-led lesson player section",
+    "review_status": "DRAFT_NOT_FOR_PUBLICATION",
+    "medical_claims": "none",
+    "rights_status": "original script; concept mockup is AI-generated reference art, not production footage (see references/design/)",
+    "chapters": [
+      {
+        "id": "intro",
+        "label": "Intro",
+        "narration": "Coach: Welcome back. Today we're working on a proper batting stance and setup, a balanced starting position you can build on no matter your size or experience."
+      },
+      {
+        "id": "stance",
+        "label": "Stance",
+        "narration": "Coach: Start with your feet about shoulder-width apart, comfortably balanced over the plate.",
+        "checklist": {
+          "title": "Stance",
+          "description": "Feet about shoulder-width apart."
+        }
+      },
+      {
+        "id": "balance",
+        "label": "Balance",
+        "narration": "Coach: Bend your knees slightly so you feel athletic and relaxed, not stiff.",
+        "checklist": {
+          "title": "Balance",
+          "description": "Knees slightly bent, athletic and relaxed."
+        }
+      },
+      {
+        "id": "posture",
+        "label": "Posture",
+        "narration": "Coach: Keep your chest tall with a slight hip hinge, and keep your eyes on the pitcher the whole time.",
+        "checklist": {
+          "title": "Posture",
+          "description": "Tall chest, slight hip hinge, eyes on the pitcher."
+        }
+      },
+      {
+        "id": "ready-position",
+        "label": "Ready Position",
+        "narration": "Coach: Bring your hands up and back, with the bat at a comfortable angle and a relaxed grip, not squeezed tight.",
+        "checklist": {
+          "title": "Ready Position",
+          "description": "Hands up and back, bat at a comfortable angle, relaxed grip.",
+          "handednessNote": "Mirror this stance for a left-handed batter; the same four checkpoints apply either way."
+        }
+      },
+      {
+        "id": "practice-drill",
+        "label": "Practice Drill",
+        "narration": "Coach: Let's practice. Get into your stance, check each point on the list, then relax and reset. Do this a few comfortable times with breaks."
+      },
+      {
+        "id": "key-takeaways",
+        "label": "Key Takeaways",
+        "narration": "Coach: Remember, there is no single correct stance. Start balanced, comfortable, and adjustable, and always use proper protective equipment in a safe hitting space."
+      }
+    ],
+    "instructor": {
+      "name": "Placeholder Instructor",
+      "title": "Baseball Academy head instructor",
+      "isPlaceholder": true
+    }
   }
 ]

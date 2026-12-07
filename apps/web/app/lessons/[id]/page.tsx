@@ -1,6 +1,7 @@
 import { prisma } from "@baseball-academy/db";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { LessonChapterPlayer } from "@/app/_components/lesson-chapter-player";
 import { getCurrentAccount } from "@/lib/guards";
 import { lessonDetail } from "@/lib/lessons";
 import { LessonAudioPlayer } from "./_components/lesson-audio-player";
@@ -31,15 +32,21 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
         </p>
       </section>
 
-      <section>
-        <h2>Demonstration</h2>
-        <p className="muted video-placeholder">
-          No video yet — this lesson has no licensed demonstration recorded ({detail.video_status}). Use the
-          audio coaching and the steps below instead.
-        </p>
-      </section>
+      {detail.chapters && detail.chapters.length > 0 ? (
+        <LessonChapterPlayer chapters={detail.chapters} instructor={detail.instructor} />
+      ) : (
+        <>
+          <section>
+            <h2>Demonstration</h2>
+            <p className="muted video-placeholder">
+              No video yet — this lesson has no licensed demonstration recorded ({detail.video_status}). Use the
+              audio coaching and the steps below instead.
+            </p>
+          </section>
 
-      <LessonAudioPlayer script={detail.coach_audio_script} />
+          <LessonAudioPlayer script={detail.coach_audio_script} />
+        </>
+      )}
 
       <section>
         <h2>Coaching cues</h2>

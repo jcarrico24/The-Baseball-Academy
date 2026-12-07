@@ -86,7 +86,7 @@ const EVIDENCE_SOURCES = [
 // The one lesson in this codebase that is PUBLISHED rather than
 // DRAFT_NOT_FOR_PUBLICATION. M2 requires "a separate explicitly approved demo
 // lesson for non-public prototype" so the catalog/viewer has something real
-// to show without exposing any of the 12 unreviewed curriculum drafts. To
+// to show without exposing any of the unreviewed curriculum drafts. To
 // keep the no-invented-coaching-evidence / no-medical-advice constraint
 // airtight, its content is deliberately *knowledge only* (naming parts of a
 // baseball field) — nothing about technique, dosage, or physical risk, so
@@ -197,7 +197,7 @@ async function main() {
   }
   const reviewerAccount = staffByEmail.get("reviewer@prototype.local")!;
 
-  // The 12 unreviewed curriculum drafts, imported verbatim from
+  // The unreviewed curriculum drafts, imported verbatim from
   // curriculum/lessons.json — their content is not altered here, only
   // stored. Every one keeps the DRAFT_NOT_FOR_PUBLICATION status the file
   // already gives it; nothing promotes them to visible-in-catalog.
@@ -236,7 +236,7 @@ async function main() {
           "prototype maintainer explicit override — not a licensed coaching or medical review; content is field-vocabulary only, with no technique, dosage, or medical claim to review",
         outcome: "approved_for_non_public_prototype",
         comments:
-          "Published only so the M2 catalog/viewer has one real, non-draft lesson to show; the 12 curriculum lessons stay DRAFT_NOT_FOR_PUBLICATION pending the real review workflow in references/EVIDENCE_AND_REVIEW_REGISTER.md.",
+          "Published only so the M2 catalog/viewer has one real, non-draft lesson to show; the curriculum lessons stay DRAFT_NOT_FOR_PUBLICATION pending the real review workflow in references/EVIDENCE_AND_REVIEW_REGISTER.md.",
       },
     });
   }

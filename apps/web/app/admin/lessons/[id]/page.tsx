@@ -1,6 +1,7 @@
 import { prisma } from "@baseball-academy/db";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { LessonChapterPlayer } from "@/app/_components/lesson-chapter-player";
 import { getCurrentAccount, isStaffAccount } from "@/lib/guards";
 import { type LessonReviewStatus, lessonDetail } from "@/lib/lessons";
 import { type StaffRole, availableActions } from "@/lib/publication";
@@ -56,6 +57,16 @@ export default async function AdminLessonPage({ params }: { params: Promise<{ id
         <h2>Coach audio script</h2>
         <p>{detail.coach_audio_script}</p>
       </section>
+
+      {detail.chapters && detail.chapters.length > 0 ? (
+        <section>
+          <h2>Lesson player preview</h2>
+          <p className="muted">
+            This is what a guardian would see if this lesson were published — review it here before approving.
+          </p>
+          <LessonChapterPlayer chapters={detail.chapters} instructor={detail.instructor} />
+        </section>
+      ) : null}
 
       <section>
         <h2>Evidence links</h2>

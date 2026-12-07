@@ -12,7 +12,7 @@ describe("curriculum/lessons.json", () => {
     const raw = await readFile(path.join(process.cwd(), "../../curriculum/lessons.json"), "utf-8");
     const lessons = JSON.parse(raw) as Array<Record<string, unknown>>;
 
-    expect(lessons.length).toBe(12);
+    expect(lessons.length).toBe(13);
 
     for (const lesson of lessons) {
       expect(lesson.review_status).toBe("DRAFT_NOT_FOR_PUBLICATION");
@@ -29,5 +29,32 @@ describe("curriculum/lessons.json", () => {
         true,
       );
     }
+  });
+
+  // The instructor-led chapter player (references/design/README.md) is
+  // optional on LessonContentSchema — every other lesson still omits it.
+  // HIT-STANCE-001 is the one lesson that sets it, so this guards the
+  // shape LessonChapterPlayer actually renders against: a chapter list
+  // with at least one checklist entry, and a placeholder (never a real)
+  // instructor record.
+  it("HIT-STANCE-001 defines chapters and a placeholder instructor for the chapter player", async () => {
+    const raw = await readFile(path.join(process.cwd(), "../../curriculum/lessons.json"), "utf-8");
+    const lessons = JSON.parse(raw) as Array<Record<string, unknown>>;
+    const stance = lessons.find((lesson) => lesson.id === "HIT-STANCE-001");
+    expect(stance).toBeDefined();
+
+    const { id, version, title, track, skill_band, age_bands, review_status, ...content } = stance!;
+    void id;
+    void version;
+    void title;
+    void track;
+    void skill_band;
+    void age_bands;
+    void review_status;
+
+    const parsed = LessonContentSchema.parse(content);
+    expect(parsed.chapters?.length).toBeGreaterThan(0);
+    expect(parsed.chapters?.some((chapter) => chapter.checklist)).toBe(true);
+    expect(parsed.instructor?.isPlaceholder).toBe(true);
   });
 });

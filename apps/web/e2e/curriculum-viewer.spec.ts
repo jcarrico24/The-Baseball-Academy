@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 // Relies on packages/db/seed.ts (run by pretest:e2e) having created the
-// DEMO-ORIENT-001 published lesson, the 12 draft lessons, and the
+// DEMO-ORIENT-001 published lesson, the draft lessons, and the
 // reviewer@prototype.local staff account.
 
 test("a guardian only ever sees the published demo lesson in the catalog, never a draft", async ({ page }) => {
@@ -19,7 +19,7 @@ test("a guardian only ever sees the published demo lesson in the catalog, never 
   await expect(page).toHaveURL(/\/lessons$/);
 
   await expect(page.getByRole("link", { name: "Know the baseball diamond" })).toBeVisible();
-  // None of the 12 unreviewed curriculum drafts should ever appear here.
+  // None of the unreviewed curriculum drafts should ever appear here.
   await expect(page.getByText("Dynamic baseball warm-up")).toHaveCount(0);
 
   await page.getByRole("link", { name: "Know the baseball diamond" }).click();

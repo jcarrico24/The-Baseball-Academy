@@ -259,6 +259,124 @@ footer {
   color: #9b1c1c;
 }
 
+.chapter-player {
+  margin: 1.5rem 0;
+}
+
+.chapter-player-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 40rem) {
+  .chapter-player-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chapter-player-media {
+  position: relative;
+  border: 1px dashed #b7b7af;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  background: #11201a;
+  color: #ffffff;
+}
+
+.chapter-player-media .muted {
+  color: #d6d8d5;
+}
+
+.chapter-instructor {
+  margin-top: 0.75rem;
+}
+
+.chapter-caption {
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0.75rem;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 0.4rem;
+  font-size: 1.05rem;
+}
+
+.chapter-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.chapter-checklist-item {
+  border: 1px solid #d8d8d2;
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  background: #ffffff;
+}
+
+.chapter-checklist-item.checked {
+  border-color: var(--color-brand);
+}
+
+.chapter-checklist-item p {
+  margin: 0.25rem 0 0;
+}
+
+.chapter-player-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.chapter-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.chapter-nav ul {
+  list-style: none;
+  margin: 0.5rem 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chapter-nav-button {
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.4rem;
+  border: 2px solid var(--color-brand);
+  background: transparent;
+  color: var(--color-brand);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chapter-nav-button.current {
+  background: var(--color-brand);
+  color: var(--color-brand-contrast);
+}
+
+.chapter-progress {
+  height: 0.5rem;
+  border-radius: 0.3rem;
+  background: #d8d8d2;
+  overflow: hidden;
+  margin: 0.5rem 0 1rem;
+}
+
+.chapter-progress-fill {
+  height: 100%;
+  background: var(--color-brand);
+}
+
 .status-expert_reviewed {
   color: #b8860b;
 }

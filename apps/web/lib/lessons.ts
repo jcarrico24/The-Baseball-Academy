@@ -25,9 +25,52 @@ export const LessonContentSchema = z.object({
   video_status: z.string(),
   medical_claims: z.string(),
   rights_status: z.string(),
+  // Optional, additive (references/design/README.md): a chapter-driven
+  // lesson player for content that benefits from one — most of the 12
+  // original curriculum drafts and the demo lesson don't set this, and
+  // fall back to the plain play/pause + transcript LessonAudioPlayer.
+  // Each chapter's narration is spoken on its own (not the single
+  // coach_audio_script blob) so chapter navigation, captions, and the
+  // checklist can all track actual playback position. checklist is
+  // optional per chapter — only the chapters a lesson wants called out as
+  // a technique point set one, matching the concept mockup where "Intro"
+  // and "Practice Drill" have no checklist entry of their own.
+  chapters: z
+    .array(
+      z.object({
+        id: z.string(),
+        label: z.string(),
+        narration: z.string(),
+        checklist: z
+          .object({
+            title: z.string(),
+            description: z.string(),
+            // Only set where handedness genuinely changes the cue (most
+            // checklist text is already handedness-neutral); never a
+            // substitute for an actual mirrored diagram, which this
+            // prototype doesn't have — see the "missing production
+            // assets" list in README.md.
+            handednessNote: z.string().nullable().optional(),
+          })
+          .optional(),
+      }),
+    )
+    .optional(),
+  // A replaceable content record, never a hardcoded name in a component —
+  // isPlaceholder is always true until a real, consenting instructor's
+  // bio replaces it (no facial/voice cloning without that consent).
+  instructor: z
+    .object({
+      name: z.string(),
+      title: z.string(),
+      isPlaceholder: z.boolean(),
+    })
+    .optional(),
 });
 
 export type LessonContent = z.infer<typeof LessonContentSchema>;
+export type LessonChapter = NonNullable<LessonContent["chapters"]>[number];
+export type LessonInstructor = NonNullable<LessonContent["instructor"]>;
 
 export const LESSON_REVIEW_STATUSES = [
   "DRAFT_NOT_FOR_PUBLICATION",

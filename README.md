@@ -16,7 +16,7 @@ signed HttpOnly cookie, no external auth provider), guardian-managed families
 and players, consent capture + revocation, and server-side authorization
 scoped to the caller's own family on every route (tested against IDOR).
 
-**M2 — curriculum viewer.** The 12 curriculum lessons are imported as
+**M2 — curriculum viewer.** The curriculum lessons are imported as
 `DRAFT_NOT_FOR_PUBLICATION` (never shown outside the staff review queue), plus
 one separate, explicitly-approved, non-public-prototype demo lesson that is
 the only one guardians can actually see and open. A lesson page plays its
@@ -82,6 +82,15 @@ triage queue to read it. **This milestone does not, and cannot, cover**:
 recruiting or running an actual pilot, observing real parents, or a
 qualified coach actually reviewing curriculum content — see below.
 
+**Instructor-led lesson player (post-M7 design addition).** A design handoff
+(`references/design/`) proposed a richer lesson-player layout: instructor
+pane, chapter navigation, a technique checklist, captions, and a transcript.
+`LessonChapterPlayer` builds that, opt-in per lesson via new optional
+`chapters`/`instructor` fields on lesson content, with one new draft lesson
+(`HIT-STANCE-001`) using it. No real video or photo exists or was faked —
+see below for exactly what was built versus what a real deployment still
+needs.
+
 Nothing in any milestone so far asserts a medical, coaching, or
 pitching-rest claim; see `references/EVIDENCE_AND_REVIEW_REGISTER.md` for the
 review workflow those will require before anything is published.
@@ -138,11 +147,11 @@ flow (and redirects to `/dashboard`); `/login` is for returning accounts.
 | `npm run lint` | ESLint across all workspaces |
 | `npm run typecheck` | `tsc --noEmit` across all workspaces |
 | `npm test` | Vitest unit + integration tests across all workspaces (the db package's tests, and `apps/web`'s API authorization tests, run against `.env.test`'s database, applying migrations first) |
-| `npm run test:e2e` | Seeds the test database, builds `apps/web`, and runs the Playwright browser tests against it (smoke, M1 guardian/consent/IDOR, M2 curriculum-viewer, M3 planner, M4 guided session/progress, M5 admin review, M6 CSRF/privacy, M7 pilot feedback) |
+| `npm run test:e2e` | Seeds the test database, builds `apps/web`, and runs the Playwright browser tests against it (smoke, M1 guardian/consent/IDOR, M2 curriculum-viewer, M3 planner, M4 guided session/progress, M5 admin review, M6 CSRF/privacy, M7 pilot feedback, instructor lesson player) |
 | `npm run build` | Production build of all workspaces |
 | `npm run db:migrate` | Apply Prisma migrations (`prisma migrate deploy`) |
 | `npm run db:migrate:dev` | Create + apply a new migration from a schema change (dev only) |
-| `npm run db:seed` | Run `packages/db/seed.ts` (evidence sources, ruleset placeholder, 12 draft + 1 published lesson, 2 staff accounts) |
+| `npm run db:seed` | Run `packages/db/seed.ts` (evidence sources, ruleset placeholder, 13 draft + 1 published lesson, 2 staff accounts) |
 
 ## Environment variables
 
@@ -650,6 +659,92 @@ No pilot results, parent quotes, usability findings, or coach feedback
 appear anywhere in this repository. Reporting any of those without an
 actual pilot having happened would be exactly the kind of fabrication the
 standing instructions for this project rule out.
+
+## Instructor-led lesson player (design handoff)
+
+A separate design handoff (`references/design/`) supplied an AI-generated
+concept mockup of a richer lesson-player screen — instructor video pane,
+a "Lesson 1: The Proper Batting Stance and Setup" overlay, a technique
+checklist, chapter navigation, captions, and playback controls — and asked
+for a responsive, functional implementation of that layout. Its own
+instructions were explicit that the mockup is reference art only, not a
+real photo, real video, or approved branding, and that no control should
+fake working playback. This section covers what was actually built from
+it.
+
+**The mockup itself never ships.** `coach_lesson_concept.png` and the
+handoff's instructions live in `references/design/`, outside
+`apps/web/public/`, specifically so nothing in that directory is servable
+by the app. Nothing in the UI links to it or embeds it.
+
+**`LessonChapterPlayer`** (`app/_components/lesson-chapter-player.tsx`) is
+the screen built from the layout, reusing the browser's built-in speech
+synthesis already established in M2's `LessonAudioPlayer` rather than any
+video element — there is no licensed instructor footage for this
+prototype to play, and fabricating a working video control around content
+that doesn't exist was explicitly ruled out by the handoff itself. It's
+additive, not a replacement: `LessonContentSchema` gained optional
+`chapters` (each with its own narration, spoken on its own so chapter
+navigation and the checklist track real playback position) and
+`instructor` fields; the 13 lessons that don't set them keep rendering
+through the original `LessonAudioPlayer` play/pause-plus-transcript view
+unchanged.
+
+- **Chapter navigation** — one button per chapter, speech-driven: playing
+  auto-advances to the next chapter, or a chapter button jumps directly
+  to it. `aria-current="step"` marks the active one; all buttons are
+  plain, keyboard-reachable `<button>`s.
+- **Technique checklist** — only the chapters that set one show a
+  checklist entry (matching the mockup's Stance/Balance/Posture/Ready
+  Position callouts, with Intro and Practice Drill having none); an item
+  is marked reached once its chapter's index is at or behind the current
+  one, so the checkmarks track real progress, not a static image.
+- **Captions, settings, and fullscreen** — a CC toggle shows/hides the
+  current chapter's narration as an on-screen caption while playing;
+  Settings exposes real `SpeechSynthesisUtterance` rate and volume
+  controls; Fullscreen uses the real Fullscreen API on the media pane,
+  with a plain "not supported" fallback message rather than a silent
+  failure, the same pattern `LessonAudioPlayer` already used for
+  unsupported speech synthesis.
+- **No real photo, video, or voice of anyone.** The media pane is a
+  plain placeholder panel with an explicit "no recorded instructor video
+  yet" notice — never a still frame pretending to be video, and never
+  any photo (stock, generated, or otherwise) that could be mistaken for a
+  real coach. The `instructor` record is a named, explicitly-flagged
+  placeholder (`isPlaceholder: true`), not a hardcoded identity baked
+  into the component — swapping in a real instructor's name, title, and
+  (with their consent) a real bio is a content change, not a code change.
+- **Reviewed before it could ever reach a guardian.** `HIT-STANCE-001`
+  ("Proper batting stance and setup") is the one lesson using this
+  player, and it carries real technique guidance (stance, balance,
+  posture, grip) — unlike the M2 demo lesson's deliberately claim-free
+  vocabulary content, this is exactly the kind of content the hard
+  constraint on this project says must stay an unreviewed draft until a
+  qualified reviewer signs off. It's seeded `DRAFT_NOT_FOR_PUBLICATION`
+  like the other 12 curriculum drafts; a guardian cannot reach it, and
+  the only way to see the chapter player live today is a reviewer's
+  `/admin/lessons/HIT-STANCE-001` preview (added so a reviewer can
+  actually see what they'd be approving, not just read the audio
+  script). The handedness note on its Ready Position checklist item is
+  wording only — there's no second, mirrored diagram, because no
+  left-handed reference image exists either.
+
+**Missing production assets (this is the literal answer to the handoff's
+own "list missing production assets" instruction):**
+
+- A real, licensed instructor video — there is still no video asset
+  pipeline, no `video_asset_id` that resolves to anything, and no consent
+  from any real person to appear on camera or have their voice used.
+- A real consenting instructor's identity to replace the placeholder
+  record, and a real bio/qualifications to show alongside it.
+- Professionally recorded or produced narration audio, as an alternative
+  to browser speech synthesis, with real word-level caption timing (the
+  current captions show one whole chapter's text at a time, not
+  synced per word, because no timed transcript exists to sync against).
+- A second, mirrored diagram or demonstration for left-handed batters —
+  today's handedness support is a text note, not a visual asset.
+- A qualified coach's actual sign-off on `HIT-STANCE-001` through the M5
+  review workflow (nothing here claims that has happened).
 
 ## Known limitations / assumptions made in M0
 
