@@ -1,0 +1,38 @@
+{
+  "name": "@baseball-academy/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "pretest": "cd ../../packages/db && dotenv -e ../../.env.test -- npx prisma migrate deploy",
+    "test": "dotenv -e ../../.env.test -- vitest run",
+    "pretest:e2e": "npm run pretest && cd ../../packages/db && dotenv -e ../../.env.test -- npm run seed && cd ../../apps/web && next build",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@baseball-academy/db": "*",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.0",
+    "jsdom": "^31.0.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

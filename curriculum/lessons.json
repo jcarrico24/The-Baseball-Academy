@@ -1,0 +1,530 @@
+[
+  {
+    "id": "WELL-WARM-001",
+    "version": "0.1.0",
+    "title": "Dynamic baseball warm-up",
+    "track": "WELL",
+    "skill_band": "Foundation",
+    "age_bands": [
+      "6-8",
+      "9-12"
+    ],
+    "estimated_minutes": 7,
+    "equipment": "Open safe space",
+    "environment": "Adult-supervised safe practice space",
+    "prerequisites": [
+      "guardian consent",
+      "safety check passed"
+    ],
+    "objective": "Practice dynamic baseball warm-up with control and explain the purpose.",
+    "coach_audio_script": "Coach: We are preparing to move, not trying to get tired. Walk briskly, then march with arm swings. Take comfortable side steps, controlled knee lifts, and gentle trunk turns. Finish with a few easy practice movements.",
+    "parent_instructions": "Parent: Watch for comfortable motion and steady balance. Do not force shoulders or hips.",
+    "coaching_cues": [
+      "Move smoothly",
+      "breathe normally",
+      "stay in control."
+    ],
+    "setup": "Guardian checks space, equipment, weather and athlete comfort; coach demonstrates before repetitions.",
+    "steps": [
+      "Guardian reviews safety and prepares equipment",
+      "Coach narrates and demonstrates at low intensity",
+      "Player practices with adult observation and breaks as needed",
+      "Guardian records observable results and asks player what they learned"
+    ],
+    "measurement": "Player completes each movement comfortably and can explain why warming up matters.",
+    "easier": "Reduce range or switch to walking.",
+    "harder": "Add simple coordinated direction changes.",
+    "stop_conditions": "Stop for pain, dizziness, or unusual breathlessness.",
+    "rep_dose": "Coach-reviewed dose pending; use brief comfortable practice with breaks; do not auto-increase.",
+    "evidence_refs": [],
+    "video_asset_id": null,
+    "video_status": "needs original licensed demonstration",
+    "review_status": "DRAFT_NOT_FOR_PUBLICATION",
+    "medical_claims": "none",
+    "rights_status": "original script; demonstration pending"
+  },
+  {
+    "id": "THROW-TARGET-001",
+    "version": "0.1.0",
+    "title": "Soft-ball target throwing",
+    "track": "THROW",
+    "skill_band": "Foundation",
+    "age_bands": [
+      "6-8",
+      "9-12"
+    ],
+    "estimated_minutes": 10,
+    "equipment": "Soft ball, large target, open space, adult partner",
+    "environment": "Adult-supervised safe practice space",
+    "prerequisites": [
+      "guardian consent",
+      "safety check passed"
+    ],
+    "objective": "Practice soft-ball target throwing with control and explain the purpose.",
+    "coach_audio_script": "Coach: Point toward a big target. Step comfortably and send the soft ball toward it. Your goal is a controlled throw, not the hardest throw. Pause and notice where it went.",
+    "parent_instructions": "Parent: Start close enough for comfortable accuracy. Use short, easy sets and allow rest. Log other throwing today.",
+    "coaching_cues": [
+      "Look at target",
+      "comfortable step",
+      "smooth finish."
+    ],
+    "setup": "Guardian checks space, equipment, weather and athlete comfort; coach demonstrates before repetitions.",
+    "steps": [
+      "Guardian reviews safety and prepares equipment",
+      "Coach narrates and demonstrates at low intensity",
+      "Player practices with adult observation and breaks as needed",
+      "Guardian records observable results and asks player what they learned"
+    ],
+    "measurement": "Record target hits out of ten comfortable attempts across two sessions; do not use a single score to advance.",
+    "easier": "Move closer and enlarge target.",
+    "harder": "Use a smaller target only if pain-free and accurate.",
+    "stop_conditions": "Stop throwing for any arm pain; do not override pitching rest restrictions.",
+    "rep_dose": "Coach-reviewed dose pending; use brief comfortable practice with breaks; do not auto-increase.",
+    "evidence_refs": [],
+    "video_asset_id": null,
+    "video_status": "needs original licensed demonstration",
+    "review_status": "DRAFT_NOT_FOR_PUBLICATION",
+    "medical_claims": "none",
+    "rights_status": "original script; demonstration pending"
+  },
+  {
+    "id": "THROW-CATCH-002",
+    "version": "0.1.0",
+    "title": "Partner receiving basics",
+    "track": "THROW",
+    "skill_band": "Foundation",
+    "age_bands": [
+      "6-8",
+      "9-12"
+    ],
+    "estimated_minutes": 9,
+    "equipment": "Soft ball, glove optional, adult partner",
+    "environment": "Adult-supervised safe practice space",
+    "prerequisites": [
+      "guardian consent",
+      "safety check passed"
+    ],
+    "objective": "Practice partner receiving basics with control and explain the purpose.",
+    "coach_audio_script": "Coach: Get ready with eyes on the ball. Move your feet to the ball, receive softly, and bring it under control. Start with gentle underhand tosses.",
+    "parent_instructions": "Parent: Begin with predictable short tosses and a soft ball. Avoid face-level throws.",
+    "coaching_cues": [
+      "Ready hands",
+      "watch ball",
+      "receive softly."
+    ],
+    "setup": "Guardian checks space, equipment, weather and athlete comfort; coach demonstrates before repetitions.",
+    "steps": [
+      "Guardian reviews safety and prepares equipment",
+      "Coach narrates and demonstrates at low intensity",
+      "Player practices with adult observation and breaks as needed",
+      "Guardian records observable results and asks player what they learned"
+    ],
+    "measurement": "Count controlled receives out of ten; note whether feet moved to the ball.",
+    "easier": "Use rolling balls or two-hand catches.",
+    "harder": "Vary toss location slightly.",
+    "stop_conditions": "Stop for pain, unsafe ball flight, or loss of attention.",
+    "rep_dose": "Coach-reviewed dose pending; use brief comfortable practice with breaks; do not auto-increase.",
+    "evidence_refs": [],
+    "video_asset_id": null,
+    "video_status": "needs original licensed demonstration",
+    "review_status": "DRAFT_NOT_FOR_PUBLICATION",
+    "medical_claims": "none",
+    "rights_status": "original script; demonstration pending"
+  },
+  {
+    "id": "HIT-TEE-001",
+    "version": "0.1.0",
+    "title": "Controlled tee contact",
+    "track": "HIT",
+    "skill_band": "Foundation",
+    "age_bands": [
+      "6-8",
+      "9-12"
+    ],
+    "estimated_minutes": 12,
+    "equipment": "Foam bat or appropriate bat, tee, soft ball, clear swing zone",
+    "environment": "Adult-supervised safe practice space",
+    "prerequisites": [
+      "guardian consent",
+      "safety check passed"
+    ],
+    "objective": "Practice controlled tee contact with control and explain the purpose.",
+    "coach_audio_script": "Coach: Check your space. Get balanced. Look at the ball and swing smoothly through it. Freeze after your swing and see if you stayed balanced.",
+    "parent_instructions": "Parent: Stay outside the swing zone. No one retrieves balls until the bat is down.",
+    "coaching_cues": [
+      "Eyes on ball",
+      "balanced start",
+      "smooth swing."
+    ],
+    "setup": "Guardian checks space, equipment, weather and athlete comfort; coach demonstrates before repetitions.",
+    "steps": [
+      "Guardian reviews safety and prepares equipment",
+      "Coach narrates and demonstrates at low intensity",
+      "Player practices with adult observation and breaks as needed",
+      "Guardian records observable results and asks player what they learned"
+    ],
+    "measurement": "Record fair-contact outcomes and balance observations across ten safe swings.",
+    "easier": "Use larger soft ball and stationary setup.",
+    "harder": "Change tee height within a comfortable range.",
+    "stop_conditions": "Stop for pain, fatigue, or anyone entering swing zone.",
+    "rep_dose": "Coach-reviewed dose pending; use brief comfortable practice with breaks; do not auto-increase.",
+    "evidence_refs": [],
+    "video_asset_id": null,
+    "video_status": "needs original licensed demonstration",
+    "review_status": "DRAFT_NOT_FOR_PUBLICATION",
+    "medical_claims": "none",
+    "rights_status": "original script; demonstration pending"
+  },
+  {
+    "id": "HIT-TRACK-002",
+    "version": "0.1.0",
+    "title": "See the ball early",
+    "track": "HIT",
+    "skill_band": "Foundation",
+    "age_bands": [
+      "6-8",
+      "9-12"
+    ],
+    "estimated_minutes": 8,
+    "equipment": "Soft ball, adult partner, clear space",
+    "environment": "Adult-supervised safe practice space",
+    "prerequisites": [
+      "guardian consent",
+      "safety check passed"
+    ],
+    "objective": "Practice see the ball early with control and explain the purpose.",
+    "coach_audio_script": "Coach: This round is about seeing, not swinging. Watch a gently tossed ball and say high, middle, or low. Then tell me where it went.",
+    "parent_instructions": "Parent: Use easy tosses and avoid surprise hard throws. No bat needed.",
+    "coaching_cues": [
+      "Quiet head",
+      "track flight",
+      "say location."
+    ],
+    "setup": "Guardian checks space, equipment, weather and athlete comfort; coach demonstrates before repetitions.",
+    "steps": [
+      "Guardian reviews safety and prepares equipment",
+      "Coach narrates and demonstrates at low intensity",
+      "Player practices with adult observation and breaks as needed",
+      "Guardian records observable results and asks player what they learned"
+    ],
+    "measurement": "Correctly classify eight varied gentle tosses; discuss misses without criticism.",
+    "easier": "Slow tosses from shorter distance.",
+    "harder": "Introduce safe side-to-side toss variation.",
+    "stop_conditions": "Stop if tracking creates dizziness or discomfort.",
+    "rep_dose": "Coach-reviewed dose pending; use brief comfortable practice with breaks; do not auto-increase.",
+    "evidence_refs": [],
+    "video_asset_id": null,
+    "video_status": "needs original licensed demonstration",
+    "review_status": "DRAFT_NOT_FOR_PUBLICATION",
+    "medical_claims": "none",
+    "rights_status": "original script; demonstration pending"
+  },
+  {
+    "id": "INF-ROLL-001",
+    "version": "0.1.0",
+    "title": "Ground-ball ready position",
+    "track": "INF",
+    "skill_band": "Foundation",
+    "age_bands": [
+      "6-8",
+      "9-12"
+    ],
+    "estimated_minutes": 10,
+    "equipment": "Soft ball, glove optional, clear level ground",
+    "environment": "Adult-supervised safe practice space",
+    "prerequisites": [
+      "guardian consent",
+      "safety check passed"
+    ],
+    "objective": "Practice ground-ball ready position with control and explain the purpose.",
+    "coach_audio_script": "Coach: Start ready with knees comfortably bent. Move your feet toward the rolling ball. Get your body behind it and bring it in under control.",
+    "parent_instructions": "Parent: Roll gently from close range; do not insist on a rigid low position.",
+    "coaching_cues": [
+      "Ready feet",
+      "move first",
+      "secure ball."
+    ],
+    "setup": "Guardian checks space, equipment, weather and athlete comfort; coach demonstrates before repetitions.",
+    "steps": [
+      "Guardian reviews safety and prepares equipment",
+      "Coach narrates and demonstrates at low intensity",
+      "Player practices with adult observation and breaks as needed",
+      "Guardian records observable results and asks player what they learned"
+    ],
+    "measurement": "Count controlled fields out of ten rolls; note foot movement.",
+    "easier": "Roll directly to player.",
+    "harder": "Vary rolling direction and speed slightly.",
+    "stop_conditions": "Stop for knee/back pain or unsafe footing.",
+    "rep_dose": "Coach-reviewed dose pending; use brief comfortable practice with breaks; do not auto-increase.",
+    "evidence_refs": [],
+    "video_asset_id": null,
+    "video_status": "needs original licensed demonstration",
+    "review_status": "DRAFT_NOT_FOR_PUBLICATION",
+    "medical_claims": "none",
+    "rights_status": "original script; demonstration pending"
+  },
+  {
+    "id": "OF-FIRST-001",
+    "version": "0.1.0",
+    "title": "First step and communication",
+    "track": "OF",
+    "skill_band": "Foundation",
+    "age_bands": [
+      "6-8",
+      "9-12"
+    ],
+    "estimated_minutes": 9,
+    "equipment": "Open field, soft ball, adult",
+    "environment": "Adult-supervised safe practice space",
+    "prerequisites": [
+      "guardian consent",
+      "safety check passed"
+    ],
+    "objective": "Practice first step and communication with control and explain the purpose.",
+    "coach_audio_script": "Coach: Get ready. When your partner points left or right, take a controlled first step that way. Call mine before receiving an easy soft toss.",
+    "parent_instructions": "Parent: Start without a ball for direction calls; introduce easy tosses only with adequate space.",
+    "coaching_cues": [
+      "Ready",
+      "first step",
+      "loud clear call."
+    ],
+    "setup": "Guardian checks space, equipment, weather and athlete comfort; coach demonstrates before repetitions.",
+    "steps": [
+      "Guardian reviews safety and prepares equipment",
+      "Coach narrates and demonstrates at low intensity",
+      "Player practices with adult observation and breaks as needed",
+      "Guardian records observable results and asks player what they learned"
+    ],
+    "measurement": "Correct direction and communication in eight of ten signals.",
+    "easier": "Use pointing only without tosses.",
+    "harder": "Add safe changes of direction.",
+    "stop_conditions": "Stop for unsafe terrain or collisions.",
+    "rep_dose": "Coach-reviewed dose pending; use brief comfortable practice with breaks; do not auto-increase.",
+    "evidence_refs": [],
+    "video_asset_id": null,
+    "video_status": "needs original licensed demonstration",
+    "review_status": "DRAFT_NOT_FOR_PUBLICATION",
+    "medical_claims": "none",
+    "rights_status": "original script; demonstration pending"
+  },
+  {
+    "id": "CATCH-BLOCK-001",
+    "version": "0.1.0",
+    "title": "Catcher body positioning",
+    "track": "CATCH",
+    "skill_band": "Foundation",
+    "age_bands": [
+      "6-8",
+      "9-12"
+    ],
+    "estimated_minutes": 10,
+    "equipment": "Soft foam ball, padded safe space, adult",
+    "environment": "Adult-supervised safe practice space",
+    "prerequisites": [
+      "guardian consent",
+      "safety check passed"
+    ],
+    "objective": "Practice catcher body positioning with control and explain the purpose.",
+    "coach_audio_script": "Coach: Today we learn to keep a ball in front of us. Begin from a comfortable athletic stance. Let your partner roll a soft ball toward you. Move your body to get in front and gather it safely.",
+    "parent_instructions": "Parent: No hard pitches, no repeated painful kneeling, and use age-appropriate protective equipment for actual catching.",
+    "coaching_cues": [
+      "See ball",
+      "move body",
+      "keep in front."
+    ],
+    "setup": "Guardian checks space, equipment, weather and athlete comfort; coach demonstrates before repetitions.",
+    "steps": [
+      "Guardian reviews safety and prepares equipment",
+      "Coach narrates and demonstrates at low intensity",
+      "Player practices with adult observation and breaks as needed",
+      "Guardian records observable results and asks player what they learned"
+    ],
+    "measurement": "Observe successful controlled blocks of eight easy rolls.",
+    "easier": "Stand and stop rolled balls with hands.",
+    "harder": "Vary gentle roll direction.",
+    "stop_conditions": "Stop for knee, hip, or hand pain; no catching hard pitches without proper gear.",
+    "rep_dose": "Coach-reviewed dose pending; use brief comfortable practice with breaks; do not auto-increase.",
+    "evidence_refs": [],
+    "video_asset_id": null,
+    "video_status": "needs original licensed demonstration",
+    "review_status": "DRAFT_NOT_FOR_PUBLICATION",
+    "medical_claims": "none",
+    "rights_status": "original script; demonstration pending"
+  },
+  {
+    "id": "RUN-FIRST-001",
+    "version": "0.1.0",
+    "title": "Run through first base",
+    "track": "RUN",
+    "skill_band": "Foundation",
+    "age_bands": [
+      "6-8",
+      "9-12"
+    ],
+    "estimated_minutes": 8,
+    "equipment": "Marked first base, clear running lane",
+    "environment": "Adult-supervised safe practice space",
+    "prerequisites": [
+      "guardian consent",
+      "safety check passed"
+    ],
+    "objective": "Practice run through first base with control and explain the purpose.",
+    "coach_audio_script": "Coach: On a ground ball, run hard toward first base. Touch the bag and continue straight into the safe run-through area. Slow down under control.",
+    "parent_instructions": "Parent: Verify league rules and use a clear, non-slippery path.",
+    "coaching_cues": [
+      "Eyes ahead",
+      "touch bag",
+      "run through safely."
+    ],
+    "setup": "Guardian checks space, equipment, weather and athlete comfort; coach demonstrates before repetitions.",
+    "steps": [
+      "Guardian reviews safety and prepares equipment",
+      "Coach narrates and demonstrates at low intensity",
+      "Player practices with adult observation and breaks as needed",
+      "Guardian records observable results and asks player what they learned"
+    ],
+    "measurement": "Player follows correct route and slows safely in repeated demonstrations.",
+    "easier": "Walk the route first.",
+    "harder": "Add a gentle start signal.",
+    "stop_conditions": "Stop for pain, heat symptoms, or unsafe surface.",
+    "rep_dose": "Coach-reviewed dose pending; use brief comfortable practice with breaks; do not auto-increase.",
+    "evidence_refs": [],
+    "video_asset_id": null,
+    "video_status": "needs original licensed demonstration",
+    "review_status": "DRAFT_NOT_FOR_PUBLICATION",
+    "medical_claims": "none",
+    "rights_status": "original script; demonstration pending"
+  },
+  {
+    "id": "MOVE-LAND-001",
+    "version": "0.1.0",
+    "title": "Balance and soft landing",
+    "track": "MOVE",
+    "skill_band": "Foundation",
+    "age_bands": [
+      "6-8",
+      "9-12"
+    ],
+    "estimated_minutes": 9,
+    "equipment": "Flat non-slip surface",
+    "environment": "Adult-supervised safe practice space",
+    "prerequisites": [
+      "guardian consent",
+      "safety check passed"
+    ],
+    "objective": "Practice balance and soft landing with control and explain the purpose.",
+    "coach_audio_script": "Coach: Stand tall and balance on one foot briefly. Next try a small two-foot hop and land quietly with bent knees. We care about control, not height.",
+    "parent_instructions": "Parent: Keep jumps low and optional; no maximal plyometrics.",
+    "coaching_cues": [
+      "Soft feet",
+      "knees comfortable",
+      "hold balance."
+    ],
+    "setup": "Guardian checks space, equipment, weather and athlete comfort; coach demonstrates before repetitions.",
+    "steps": [
+      "Guardian reviews safety and prepares equipment",
+      "Coach narrates and demonstrates at low intensity",
+      "Player practices with adult observation and breaks as needed",
+      "Guardian records observable results and asks player what they learned"
+    ],
+    "measurement": "Observe controlled landing and ability to repeat without wobble or pain.",
+    "easier": "Use stepping instead of jumping.",
+    "harder": "Add easy direction changes when ready.",
+    "stop_conditions": "Stop for pain or repeated loss of balance.",
+    "rep_dose": "Coach-reviewed dose pending; use brief comfortable practice with breaks; do not auto-increase.",
+    "evidence_refs": [],
+    "video_asset_id": null,
+    "video_status": "needs original licensed demonstration",
+    "review_status": "DRAFT_NOT_FOR_PUBLICATION",
+    "medical_claims": "none",
+    "rights_status": "original script; demonstration pending"
+  },
+  {
+    "id": "IQ-FORCE-001",
+    "version": "0.1.0",
+    "title": "Find the force out",
+    "track": "IQ",
+    "skill_band": "Foundation",
+    "age_bands": [
+      "6-8",
+      "9-12"
+    ],
+    "estimated_minutes": 10,
+    "equipment": "Paper bases, small figures, parent",
+    "environment": "Adult-supervised safe practice space",
+    "prerequisites": [
+      "guardian consent",
+      "safety check passed"
+    ],
+    "objective": "Practice find the force out with control and explain the purpose.",
+    "coach_audio_script": "Coach: A runner is on first and the batter hits a ground ball. Where can the defense make a force out? Tell me why. Now we change the runners.",
+    "parent_instructions": "Parent: Walk through base states slowly. Verify official ruleset before publishing exact rule explanations.",
+    "coaching_cues": [
+      "Count outs",
+      "see runners",
+      "explain the force."
+    ],
+    "setup": "Guardian checks space, equipment, weather and athlete comfort; coach demonstrates before repetitions.",
+    "steps": [
+      "Guardian reviews safety and prepares equipment",
+      "Coach narrates and demonstrates at low intensity",
+      "Player practices with adult observation and breaks as needed",
+      "Guardian records observable results and asks player what they learned"
+    ],
+    "measurement": "Explain correct force bases in at least five of six varied scenarios on two days; prototype criterion.",
+    "easier": "Start with only runner on first.",
+    "harder": "Add multiple runners and two-out situations.",
+    "stop_conditions": "No physical safety issue; avoid teaching unverified league-specific variations.",
+    "rep_dose": "Coach-reviewed dose pending; use brief comfortable practice with breaks; do not auto-increase.",
+    "evidence_refs": [],
+    "video_asset_id": null,
+    "video_status": "needs original licensed demonstration",
+    "review_status": "DRAFT_NOT_FOR_PUBLICATION",
+    "medical_claims": "none",
+    "rights_status": "original script; demonstration pending"
+  },
+  {
+    "id": "MENTAL-RESET-001",
+    "version": "0.1.0",
+    "title": "Reset after a mistake",
+    "track": "MENTAL",
+    "skill_band": "Foundation",
+    "age_bands": [
+      "6-8",
+      "9-12"
+    ],
+    "estimated_minutes": 6,
+    "equipment": "Quiet space",
+    "environment": "Adult-supervised safe practice space",
+    "prerequisites": [
+      "guardian consent",
+      "safety check passed"
+    ],
+    "objective": "Practice reset after a mistake with control and explain the purpose.",
+    "coach_audio_script": "Coach: Everybody makes mistakes. When something goes wrong, pause, take a comfortable breath, say next play, and name one thing you can do now.",
+    "parent_instructions": "Parent: Model calm language and never use the exercise to dismiss distress or injury.",
+    "coaching_cues": [
+      "Pause",
+      "breathe",
+      "next action."
+    ],
+    "setup": "Guardian checks space, equipment, weather and athlete comfort; coach demonstrates before repetitions.",
+    "steps": [
+      "Guardian reviews safety and prepares equipment",
+      "Coach narrates and demonstrates at low intensity",
+      "Player practices with adult observation and breaks as needed",
+      "Guardian records observable results and asks player what they learned"
+    ],
+    "measurement": "Player can describe and practice a personal reset routine without pressure.",
+    "easier": "Parent demonstrates and player chooses a phrase.",
+    "harder": "Use a pretend game scenario.",
+    "stop_conditions": "Stop if exercise increases distress; do not use as therapy.",
+    "rep_dose": "Coach-reviewed dose pending; use brief comfortable practice with breaks; do not auto-increase.",
+    "evidence_refs": [],
+    "video_asset_id": null,
+    "video_status": "needs original licensed demonstration",
+    "review_status": "DRAFT_NOT_FOR_PUBLICATION",
+    "medical_claims": "none",
+    "rights_status": "original script; demonstration pending"
+  }
+]

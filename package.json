@@ -1,0 +1,31 @@
+{
+  "name": "baseball-academy",
+  "private": true,
+  "version": "0.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:e2e": "dotenv -e .env.test -- npm run test:e2e --workspace apps/web",
+    "db:generate": "dotenv -e .env -- npm run generate --workspace packages/db",
+    "db:migrate": "dotenv -e .env -- npm run migrate --workspace packages/db",
+    "db:migrate:dev": "dotenv -e .env -- npm run migrate:dev --workspace packages/db",
+    "db:seed": "dotenv -e .env -- npm run seed --workspace packages/db",
+    "dev": "dotenv -e .env -- npm run dev --workspace apps/web",
+    "build": "dotenv -e .env -- npm run build --workspaces --if-present"
+  },
+  "devDependencies": {
+    "dotenv-cli": "^11.1.0",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "effect": "3.22.6"
+  }
+}

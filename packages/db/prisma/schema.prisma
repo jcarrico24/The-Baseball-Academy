@@ -1,0 +1,318 @@
+// Prisma schema for the Baseball Academy MVP.
+// Source of truth for table shape is engineering/schema.sql; this file mirrors
+// it so the TypeScript client stays type-safe. CHECK constraints from
+// schema.sql are not expressible here and are added directly in the SQL
+// migration (prisma/migrations/0001_init/migration.sql).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Account {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  role         String
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  ownedFamilies      Family[]
+  familyMemberships  FamilyMember[]
+  consents           Consent[]
+  reviewedRulesets   Ruleset[]
+  safetyCheckins     SafetyCheckin[]
+  throwingActivities ThrowingActivity[]
+  lessonReviews      LessonReview[]
+  sessionResults     SessionResult[]
+  auditEvents        AuditEvent[]
+  deletionRequests   DeletionRequest[]
+  pilotFeedback      PilotFeedback[]
+
+  @@map("accounts")
+}
+
+model Family {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  ownerId   String   @map("owner_id") @db.Uuid
+  plan      String   @default("free")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  owner            Account           @relation(fields: [ownerId], references: [id])
+  members          FamilyMember[]
+  consents         Consent[]
+  players          Player[]
+  auditEvents      AuditEvent[]
+  deletionRequests DeletionRequest[]
+  pilotFeedback    PilotFeedback[]
+
+  @@map("families")
+}
+
+model FamilyMember {
+  familyId   String @map("family_id") @db.Uuid
+  accountId  String @map("account_id") @db.Uuid
+  memberRole String @map("member_role")
+
+  family  Family  @relation(fields: [familyId], references: [id], onDelete: Cascade)
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@id([familyId, accountId])
+  @@map("family_members")
+}
+
+model Consent {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  familyId    String    @map("family_id") @db.Uuid
+  guardianId  String    @map("guardian_id") @db.Uuid
+  consentType String    @map("consent_type")
+  version     String
+  grantedAt   DateTime  @map("granted_at") @db.Timestamptz(6)
+  revokedAt   DateTime? @map("revoked_at") @db.Timestamptz(6)
+  ipHash      String?   @map("ip_hash")
+
+  family   Family  @relation(fields: [familyId], references: [id])
+  guardian Account @relation(fields: [guardianId], references: [id])
+
+  @@map("consents")
+}
+
+model Ruleset {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  organization String
+  division     String
+  season       Int
+  sourceUrl    String    @map("source_url")
+  verifiedAt   DateTime? @map("verified_at") @db.Timestamptz(6)
+  reviewedBy   String?   @map("reviewed_by") @db.Uuid
+
+  reviewer Account? @relation(fields: [reviewedBy], references: [id])
+  players  Player[]
+
+  @@unique([organization, division, season])
+  @@map("rulesets")
+}
+
+model Player {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  familyId  String    @map("family_id") @db.Uuid
+  nickname  String
+  ageBand   String    @map("age_band")
+  rulesetId String?   @map("ruleset_id") @db.Uuid
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  deletedAt DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  family             Family              @relation(fields: [familyId], references: [id])
+  ruleset            Ruleset?            @relation(fields: [rulesetId], references: [id])
+  preferences        PlayerPreferences?
+  checkins           SafetyCheckin[]
+  throwingActivities ThrowingActivity[]
+  trainingPlans      TrainingPlan[]
+  sessionResults     SessionResult[]
+  pilotFeedback      PilotFeedback[]
+
+  @@index([familyId])
+  @@map("players")
+}
+
+model PlayerPreferences {
+  playerId          String @id @map("player_id") @db.Uuid
+  positions         Json   @default("[]") @db.JsonB
+  equipment         Json   @default("[]") @db.JsonB
+  availableDays     Json   @default("[]") @map("available_days") @db.JsonB
+  minutesPerSession Int    @default(25) @map("minutes_per_session")
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@map("player_preferences")
+}
+
+model SafetyCheckin {
+  id                     String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  playerId               String   @map("player_id") @db.Uuid
+  guardianId             String   @map("guardian_id") @db.Uuid
+  activityType           String   @map("activity_type")
+  painFlag               Boolean  @map("pain_flag")
+  fatigueFlag            Boolean  @map("fatigue_flag")
+  heatFlag               Boolean  @default(false) @map("heat_flag")
+  medicalRestrictionFlag Boolean  @default(false) @map("medical_restriction_flag")
+  createdAt              DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  player   Player  @relation(fields: [playerId], references: [id])
+  guardian Account @relation(fields: [guardianId], references: [id])
+
+  @@index([playerId, createdAt(sort: Desc)])
+  @@map("safety_checkins")
+}
+
+model ThrowingActivity {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  playerId        String   @map("player_id") @db.Uuid
+  guardianId      String   @map("guardian_id") @db.Uuid
+  occurredOn      DateTime @map("occurred_on") @db.Date
+  activityType    String   @map("activity_type")
+  pitchCount      Int?     @map("pitch_count")
+  durationMinutes Int?     @map("duration_minutes")
+  intensity       String?
+  notes           String?
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  player   Player  @relation(fields: [playerId], references: [id])
+  guardian Account @relation(fields: [guardianId], references: [id])
+
+  @@index([playerId, occurredOn])
+  @@map("throwing_activity")
+}
+
+model Lesson {
+  id           String    @id
+  version      String
+  title        String
+  track        String
+  skillBand    String    @map("skill_band")
+  ageBands     Json      @map("age_bands") @db.JsonB
+  content      Json      @db.JsonB
+  reviewStatus String    @map("review_status")
+  publishedAt  DateTime? @map("published_at") @db.Timestamptz(6)
+
+  evidence  LessonEvidence[]
+  reviews   LessonReview[]
+  planItems PlanItem[]
+
+  @@map("lessons")
+}
+
+model EvidenceSource {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  url          String
+  title        String
+  sourceType   String    @map("source_type")
+  accessStatus String    @map("access_status")
+  reviewedAt   DateTime? @map("reviewed_at") @db.Timestamptz(6)
+  limitations  String?
+
+  lessonLinks LessonEvidence[]
+
+  @@map("evidence_sources")
+}
+
+model LessonEvidence {
+  lessonId      String  @map("lesson_id")
+  sourceId      String  @map("source_id") @db.Uuid
+  claim         String
+  evidenceGrade String? @map("evidence_grade")
+
+  lesson Lesson         @relation(fields: [lessonId], references: [id])
+  source EvidenceSource @relation(fields: [sourceId], references: [id])
+
+  @@id([lessonId, sourceId, claim])
+  @@map("lesson_evidence")
+}
+
+model LessonReview {
+  id                    String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  lessonId              String   @map("lesson_id")
+  reviewerId            String   @map("reviewer_id") @db.Uuid
+  reviewerQualification String   @map("reviewer_qualification")
+  outcome               String
+  comments              String?
+  reviewedAt            DateTime @default(now()) @map("reviewed_at") @db.Timestamptz(6)
+
+  lesson   Lesson  @relation(fields: [lessonId], references: [id])
+  reviewer Account @relation(fields: [reviewerId], references: [id])
+
+  @@map("lesson_reviews")
+}
+
+model TrainingPlan {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  playerId    String   @map("player_id") @db.Uuid
+  weekStart   DateTime @map("week_start") @db.Date
+  status      String   @default("draft")
+  generatedAt DateTime @default(now()) @map("generated_at") @db.Timestamptz(6)
+
+  player Player     @relation(fields: [playerId], references: [id])
+  items  PlanItem[]
+
+  @@unique([playerId, weekStart])
+  @@map("training_plans")
+}
+
+model PlanItem {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  planId      String   @map("plan_id") @db.Uuid
+  lessonId    String   @map("lesson_id")
+  scheduledOn DateTime @map("scheduled_on") @db.Date
+  status      String   @default("planned")
+
+  plan           TrainingPlan    @relation(fields: [planId], references: [id], onDelete: Cascade)
+  lesson         Lesson          @relation(fields: [lessonId], references: [id])
+  sessionResults SessionResult[]
+
+  @@map("plan_items")
+}
+
+model SessionResult {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  planItemId  String   @map("plan_item_id") @db.Uuid
+  playerId    String   @map("player_id") @db.Uuid
+  guardianId  String   @map("guardian_id") @db.Uuid
+  outcome     Json     @default("{}") @db.JsonB
+  completedAt DateTime @default(now()) @map("completed_at") @db.Timestamptz(6)
+
+  planItem PlanItem @relation(fields: [planItemId], references: [id])
+  player   Player   @relation(fields: [playerId], references: [id])
+  guardian Account  @relation(fields: [guardianId], references: [id])
+
+  @@map("session_results")
+}
+
+model AuditEvent {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actorId    String?  @map("actor_id") @db.Uuid
+  familyId   String?  @map("family_id") @db.Uuid
+  action     String
+  targetType String   @map("target_type")
+  targetId   String?  @map("target_id")
+  at         DateTime @default(now()) @db.Timestamptz(6)
+
+  actor  Account? @relation(fields: [actorId], references: [id])
+  family Family?  @relation(fields: [familyId], references: [id])
+
+  @@map("audit_events")
+}
+
+model DeletionRequest {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  familyId    String    @map("family_id") @db.Uuid
+  requestedBy String    @map("requested_by") @db.Uuid
+  requestedAt DateTime  @default(now()) @map("requested_at") @db.Timestamptz(6)
+  completedAt DateTime? @map("completed_at") @db.Timestamptz(6)
+
+  family    Family  @relation(fields: [familyId], references: [id])
+  requester Account @relation(fields: [requestedBy], references: [id])
+
+  @@map("deletion_requests")
+}
+
+model PilotFeedback {
+  id                     String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  familyId               String   @map("family_id") @db.Uuid
+  submittedBy            String   @map("submitted_by") @db.Uuid
+  playerId               String?  @map("player_id") @db.Uuid
+  category               String
+  understoodInstructions Boolean? @map("understood_instructions")
+  rating                 Int?
+  message                String
+  createdAt              DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  family    Family  @relation(fields: [familyId], references: [id])
+  submitter Account @relation(fields: [submittedBy], references: [id])
+  player    Player? @relation(fields: [playerId], references: [id])
+
+  @@index([familyId, createdAt(sort: Desc)])
+  @@map("pilot_feedback")
+}

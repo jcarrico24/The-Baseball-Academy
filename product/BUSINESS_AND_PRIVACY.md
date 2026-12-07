@@ -1,0 +1,6 @@
+# Business and privacy decisions
+Pricing is a hypothesis: free core library, optional $24.99/month family plan, annual discount and sponsored access. Do not build billing until pricing interviews, unit economics, payment processor selection, cancellation/refund terms, tax, and parental consent are validated. No advertising targeted to children.
+
+Privacy-by-design: guardian-only accounts, nickname and age band instead of exact DOB where possible, no public child profile, no child DMs, no face recognition or video upload in MVP, no unnecessary analytics identifiers, no health records or body measurements, strict access control, encryption in transit and at rest, deletion/export requests, incident response plan, retention limits, processor contracts. COPPA obligations depend on actual product design and audience; counsel must verify verifiable parental consent and notice requirements before launch.
+
+Medical boundary: educational content only. No diagnosing injury, predicting ligament tears, prescribing rehabilitation, forcing arm slots, weight targets, calorie limits, or supplement regimens. Pain and concerning symptoms stop affected activity. Nutrition is inclusive and supports growth, adequate fueling, hydration and family food access.

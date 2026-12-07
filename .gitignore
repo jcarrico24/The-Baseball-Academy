@@ -1,0 +1,16 @@
+node_modules/
+.next/
+dist/
+build/
+coverage/
+*.log
+*.tsbuildinfo
+.env
+.env.local
+.env.test
+.DS_Store
+playwright-report/
+test-results/
+.turbo/
+packages/db/generated/
+apps/web/AGENTS.md

@@ -1,0 +1,10 @@
+{
+  "name": "Baseball Academy (prototype)",
+  "short_name": "Baseball Academy",
+  "description": "Parent-managed youth baseball skill practice prototype.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f7f5",
+  "theme_color": "#0b3d2e",
+  "icons": []
+}
