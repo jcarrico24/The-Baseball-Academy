@@ -1,9 +1,14 @@
 # Baseball Academy — engineering README (through M7)
 
+[![CI](https://github.com/jcarrico24/The-Baseball-Academy/actions/workflows/ci.yml/badge.svg)](https://github.com/jcarrico24/The-Baseball-Academy/actions/workflows/ci.yml)
+
 Start with `README_START_HERE.md` for the product handoff and what is still
 required before any public launch. This file covers the software project
 itself: how it's laid out, how to run it locally, and what each milestone
-does and does not include.
+does and does not include. For the concrete next actions behind that
+"still required" list — coach review, counsel, a pentest, backups,
+the family pilot, production media, pricing — see
+`product/LAUNCH_READINESS_CHECKLIST.md`.
 
 ## What's built so far
 
